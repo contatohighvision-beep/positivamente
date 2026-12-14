@@ -15,7 +15,13 @@
 <script>
 /* ======= CONFIGURAÇÃO (preencher antes de publicar) ======= */
 window.CFG = {
-  checkout: "",          // link do checkout da Cakto (ex.: https://pay.cakto.com.br/xxxxx)
+  checkout: "https://pay.cakto.com.br/39au6cg_1437294",   // Caderno A (produto principal da página)
+  checkouts: {                                              // links da Cakto por produto
+    a:     ["https://pay.cakto.com.br/39au6cg_1437294", 34.90],
+    b:     ["https://pay.cakto.com.br/38igtjn_1439513", 34.90],
+    c:     ["https://pay.cakto.com.br/3bw43oa_1439577", 34.90],
+    combo: ["https://pay.cakto.com.br/385vtau_1439634", 79.90]
+  },
   pixel: "",             // ID do Pixel da Meta (só números)
   whatsapp: "",          // número com DDI e DDD, só números (ex.: 5527999999999)
   preco: "R$ 34,90"
@@ -129,6 +135,15 @@ h3{font-size:24px;letter-spacing:-.015em;line-height:1.2}
 .andre{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
 .andre img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;box-shadow:0 24px 60px rgba(31,26,61,.2)}
 blockquote{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:28px;line-height:1.3;margin:26px 0 8px;padding-left:22px;border-left:5px solid var(--lar)}
+/* combo */
+.combo{max-width:980px;margin:22px auto 0;background:#fff;border:2px solid var(--lar);border-radius:26px;padding:28px 34px;display:flex;gap:24px;align-items:center;justify-content:space-between}
+.combo h3{font-size:24px;margin:6px 0 8px;line-height:1.2}
+.combo p{color:var(--tinta2);font-size:17px}
+.combo .cb-cta{flex:none;text-align:center}
+.combo .valor{justify-content:center}.combo .valor b{font-size:42px}
+.combo .btn{margin-top:10px}
+.faq a.comprar{color:var(--lar);font-weight:700}
+@media(max-width:760px){.combo{flex-direction:column;align-items:stretch;padding:24px 22px;text-align:left}.combo .btn{width:100%}}
 /* oferta */
 .oferta{max-width:980px;margin:40px auto 0;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 30px 80px rgba(31,26,61,.18);display:grid;grid-template-columns:1fr 1fr}
 .oferta .vis{background:var(--creme2);display:flex;align-items:center;justify-content:center;padding:40px 20px;position:relative}
@@ -354,7 +369,7 @@ footer a{color:#fff}
 <section id="oferta"><div class="wrap">
   <div class="center">
     <span class="eyebrow rv">O caderno</span>
-    <h2 class="rv" style="margin-top:10px">Caderno PositivaMente · <span class="serif lar">Vol. I</span></h2>
+    <h2 class="rv" style="margin-top:10px">PositivaMente · <span class="serif lar">Caderno A</span></h2>
   </div>
   <div class="oferta rv">
     <div class="vis">
@@ -377,6 +392,17 @@ footer a{color:#fff}
       <div class="pag">🔒 Compra segura pela Cakto · Pix ou cartão</div>
     </div>
   </div>
+  <div class="combo rv">
+    <div class="cb-txt">
+      <span class="eyebrow">Coleção completa</span>
+      <h3>Combo PositivaMente · <span class="serif lar">Cadernos A, B e C</span></h3>
+      <p>Os 3 cadernos, com 60 desafios cada: 180 desafios no total, para vários meses de exercício.</p>
+    </div>
+    <div class="cb-cta">
+      <div class="valor"><b>R$ 79,90</b><span>pagamento único</span></div>
+      <a class="btn comprar" data-prod="combo" href="#oferta">Quero o combo →</a>
+    </div>
+  </div>
   <div class="garantia rv">
     <div class="selo"><b>7</b><span>DIAS</span></div>
     <p><b style="color:var(--tinta)">Garantia de 7 dias.</b> Se o caderno não for para você, peça o reembolso em até 7 dias depois da compra e o valor é devolvido integralmente.</p>
@@ -391,7 +417,7 @@ footer a{color:#fff}
     <details><summary>Preciso imprimir?</summary><p>Não é obrigatório. Dá para imprimir as páginas e fazer com caneta, ou responder num caderno comum olhando as atividades no celular, no tablet ou no computador.</p></details>
     <details><summary>Como recebo o caderno?</summary><p>Logo depois da confirmação do pagamento, o acesso ao PDF é enviado para o e-mail informado na compra. No Pix a confirmação é imediata; no cartão, normalmente também.</p></details>
     <details><summary>Quanto tempo leva cada desafio?</summary><p>Em média uns 15 minutos. A sugestão é fazer um por dia, sem pressa: são 60 desafios, uns dois meses de exercício. Se quiser, repita os que achar mais difíceis depois de alguns dias.</p></details>
-    <details><summary>Existem outros cadernos?</summary><p>Sim. A coleção PositivaMente tem 3 cadernos, com 60 desafios cada: 180 no total. Na Cakto eles também são vendidos juntos, em combo.</p></details>
+    <details><summary>Existem outros cadernos?</summary><p>Sim. A coleção PositivaMente tem 3 cadernos, A, B e C, com 60 desafios diferentes cada: 180 no total. Cada um custa R$ 34,90 (<a class="comprar" data-prod="b" href="#oferta">Caderno B</a> · <a class="comprar" data-prod="c" href="#oferta">Caderno C</a>), e os 3 juntos saem por R$ 79,90 no <a class="comprar" data-prod="combo" href="#oferta">combo</a>.</p></details>
     <details><summary>O caderno substitui um tratamento?</summary><p>Não. É um material de estimulação cognitiva para o dia a dia. Ele não substitui avaliação, diagnóstico ou acompanhamento de um profissional de saúde.</p></details>
     <details><summary>Quais as formas de pagamento?</summary><p>Pix e cartão de crédito, pelo checkout seguro da Cakto.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Basta pedir o reembolso dentro desse prazo e o valor é devolvido.</p></details>
@@ -409,7 +435,7 @@ footer a{color:#fff}
   </div>
 </footer>
 
-<div class="fixa" id="fixa"><div><span class="js-preco">R$ 34,90</span><small>Caderno PositivaMente · Vol. I</small></div><a class="btn comprar" href="#oferta">Quero o caderno</a></div>
+<div class="fixa" id="fixa"><div><span class="js-preco">R$ 34,90</span><small>PositivaMente · Caderno A</small></div><a class="btn comprar" href="#oferta">Quero o caderno</a></div>
 <a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 <div class="lb" id="lb"><button aria-label="Fechar">×</button><img id="lbimg" alt=""></div>
 
@@ -419,16 +445,18 @@ const C = window.CFG;
 /* preço */
 document.querySelectorAll('.js-preco').forEach(e => e.textContent = C.preco);
 /* links de compra: Cakto + UTMs da URL */
-function urlCompra(){
-  if(!C.checkout) return '#oferta';
-  const u = new URL(C.checkout), q = new URLSearchParams(location.search);
+function urlCompra(prod){
+  const link = prod && C.checkouts && C.checkouts[prod] ? C.checkouts[prod][0] : C.checkout;
+  if(!link) return '#oferta';
+  const u = new URL(link), q = new URLSearchParams(location.search);
   q.forEach((v,k)=>{ if(!u.searchParams.has(k)) u.searchParams.set(k,v); });
   return u.toString();
 }
 document.querySelectorAll('.comprar').forEach(a => {
-  const destino = urlCompra();
+  const prod = a.dataset.prod || 'a', destino = urlCompra(prod);
   if (destino !== '#oferta') a.href = destino;
-  a.addEventListener('click', () => { if (window.fbq && C.checkout) fbq('track','InitiateCheckout',{value:34.90,currency:'BRL'}); });
+  const valor = C.checkouts && C.checkouts[prod] ? C.checkouts[prod][1] : 34.90;
+  a.addEventListener('click', () => { if (window.fbq) fbq('track','InitiateCheckout',{value:valor,currency:'BRL',content_name:'Caderno '+prod.toUpperCase()}); });
 });
 /* WhatsApp */
 if (C.whatsapp) { const w = document.getElementById('wa'); w.href = 'https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent('Olá! Tenho uma dúvida sobre o Caderno PositivaMente.'); w.style.display='flex'; }
